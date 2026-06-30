@@ -1,0 +1,17 @@
+@keyframes queda {
+  0%   { transform: translateY(-30px) rotate(-5deg); opacity: 0; }
+  60%  { transform: translateY(8px) rotate(2deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(0); opacity: 1; }
+}
+.icone-gameover {
+  animation: queda 0.6s ease forwards;
+}
+.mensagem-gameover {
+  max-width: 480px;
+  text-align: center;
+  color: var(--cor-texto-suave);
+  line-height: 1.7;
+}
+.mensagem-gameover strong {
+  color: var(--cor-erro-claro);
+}

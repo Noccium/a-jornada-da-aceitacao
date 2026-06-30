@@ -1,0 +1,274 @@
+body {
+  background: url('../images/batalha_montanha.png') center / cover no-repeat fixed;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.batalha-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.batalha-content {
+  flex: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 17rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Progresso das histórias ─────────────────────────────────── */
+.historias-progresso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.historia-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--cor-pedra-clara);
+  background: rgba(5,3,1,0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--cor-pedra-clara);
+  transition: all 0.4s ease;
+}
+
+.historia-dot.ativa { border-color: var(--cor-dourado); color: var(--cor-dourado); box-shadow: 0 0 8px rgba(200,160,64,0.5); }
+.historia-dot.feita { border-color: var(--cor-sucesso); background: var(--cor-sucesso); color: #fff; }
+
+.historia-conector {
+  flex: 1;
+  max-width: 60px;
+  height: 2px;
+  background: var(--cor-pedra-clara);
+  opacity: 0.4;
+  border-radius: 1px;
+}
+
+/* ── Timer ───────────────────────────────────────────────────── */
+.timer-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timer-label {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0,0,0,1);
+}
+
+.timer-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--cor-sucesso);
+  transition: width 1s linear, background 0.5s;
+}
+
+.timer-fill.aviso  { background: var(--cor-aviso); }
+.timer-fill.perigo { background: var(--cor-erro-claro); }
+
+.timer-numero {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  color: var(--cor-dourado);
+  min-width: 2.5rem;
+  text-align: right;
+  text-shadow: 0 1px 6px rgba(0,0,0,1);
+}
+
+.timer-numero.perigo { color: var(--cor-erro-claro); }
+
+/* ── Drag-and-drop ───────────────────────────────────────────── */
+.dnd-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 580px) {
+  .dnd-columns { grid-template-columns: 1fr; }
+}
+
+.dnd-coluna {
+  background: rgba(5,3,1,0.88);
+  border: 1px solid rgba(200,160,64,0.2);
+  border-radius: var(--raio-borda);
+  padding: 0.75rem;
+  backdrop-filter: blur(3px);
+}
+
+.zona-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cor-dourado-claro);
+  margin-bottom: 0.5rem;
+}
+
+.drop-slot {
+  min-height: 54px;
+  border: 2px dashed rgba(201,168,76,0.35);
+  border-radius: var(--raio-borda);
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  background: rgba(5,3,1,0.55);
+  transition: border-color var(--transicao), background var(--transicao);
+  position: relative;
+}
+
+.drop-slot.drag-over { border-color: var(--cor-dourado); background: rgba(201,168,76,0.08); }
+
+.slot-label {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background: rgba(5,3,1,0.97);
+  border: 1px solid rgba(200,160,64,0.25);
+  border-radius: 3px;
+  padding: 0 6px;
+  font-size: 0.7rem;
+  font-family: var(--fonte-codigo);
+}
+
+.drop-slot.kw-given .slot-label { color: #7dff9a; }
+.drop-slot.kw-and   .slot-label { color: #ffd47d; }
+.drop-slot.kw-when  .slot-label { color: #7dd4ff; }
+.drop-slot.kw-then  .slot-label { color: #d4aaff; }
+
+.slot-placeholder { font-size: 0.78rem; color: var(--cor-pedra-mais-clara); }
+
+.bloco-gherkin { width: 100%; }
+
+.drop-slot.gabarito { border-color: rgba(58,180,58,0.6); background: rgba(58,180,58,0.07); }
+
+/* ── Feedback e ações ────────────────────────────────────────── */
+.acoes-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── Caixa de diálogo (idêntica à exposição) ─────────────────── */
+.dialogo-rpg {
+  position: sticky;
+  bottom: 0;
+  padding: 0 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(5,3,1,0.97) 60%, transparent);
+  z-index: 20;
+}
+
+.dialogo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.dialogo-subtitulo {
+  font-size: 0.7rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.dialogo-box {
+  max-width: 860px;
+  margin: 0 auto;
+  height: 190px;
+  background: rgba(12,8,4,0.93);
+  border: 2px solid var(--cor-dourado);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(200,160,64,0.15),
+    0 -6px 40px rgba(0,0,0,0.9),
+    inset 0 1px 0 rgba(200,160,64,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dialogo-box::before { content: '✦'; position: absolute; top:  7px; left:  10px; color: var(--cor-dourado); font-size: 0.65rem; opacity: 0.7; }
+.dialogo-box::after  { content: '✦'; position: absolute; top:  7px; right: 10px; color: var(--cor-dourado); font-size: 0.65rem; opacity: 0.7; }
+
+.dialogo-retrato {
+  width: 130px;
+  align-self: stretch;
+  border: 2px solid var(--cor-dourado);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(200,160,64,0.25);
+  overflow: hidden;
+}
+
+.dialogo-retrato img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.dialogo-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow: hidden;
+  height: 100%;
+}
+
+.dialogo-nome {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--cor-dourado);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(200,160,64,0.25);
+  padding-bottom: 0.25rem;
+  flex-shrink: 0;
+}
+
+.dialogo-texto {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--cor-texto);
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.dialogo-texto::-webkit-scrollbar { display: none; }
+
+.dialogo-nav {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.dialogo-nav .btn { padding: 0.4rem 1rem; font-size: 0.82rem; }

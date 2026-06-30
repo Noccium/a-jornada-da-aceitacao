@@ -1,0 +1,358 @@
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #05000f url('../images/batalha_castelo.png') center/cover no-repeat fixed;
+}
+
+#game-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#game-wrap {
+  width: 900px;
+  height: 480px;
+  position: relative;
+  flex-shrink: 0;
+  transform-origin: center center;
+  overflow: hidden;
+  box-shadow: 0 0 100px rgba(120,0,200,0.55), 0 0 40px rgba(0,0,0,0.9);
+  border-radius: 4px;
+}
+
+#arena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  background: rgba(4,0,14,0.52);
+}
+
+/* ── Barra do boss ─────────────────────────────────────────── */
+#boss-hp-area {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 30px;
+  background: rgba(22,0,14,0.97);
+  border-bottom: 1px solid rgba(180,20,60,0.5);
+  display: none;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  z-index: 12;
+  pointer-events: none;
+}
+#boss-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 0.72rem;
+  color: #fca5a5;
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+}
+#boss-hp-track {
+  flex: 1;
+  height: 9px;
+  background: rgba(60,0,20,0.7);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(200,40,70,0.35);
+}
+#boss-hp-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to right, #7f1d1d, #dc2626, #fca5a5);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+#boss-hp-pct {
+  font-family: var(--fonte-codigo);
+  font-size: 0.68rem;
+  color: #fca5a5;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* ── Prompt ────────────────────────────────────────────────── */
+#prompt-bar {
+  position: absolute;
+  top: 30px; left: 0; right: 0;
+  height: 56px;
+  background: rgba(8,3,18,0.94);
+  border-bottom: 2px solid rgba(160,100,220,0.3);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 10;
+  pointer-events: none;
+}
+#cmd-texto { font-family: var(--fonte-codigo); font-size: 0.95rem; color: #c4b5fd; }
+#cmd-texto strong { color: #fbbf24; }
+#dica-texto { font-size: 0.73rem; color: var(--cor-texto-suave); }
+#dica-texto code {
+  font-family: var(--fonte-codigo);
+  color: #d4aaff;
+  background: rgba(120,60,200,0.18);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* ── Boss ──────────────────────────────────────────────────── */
+#boss-corpo {
+  position: absolute;
+  width: 90px; height: 70px;
+  background: radial-gradient(ellipse at 50% 38%, #3b0764, #120020);
+  border-radius: 45% 45% 28% 28% / 40% 40% 58% 58%;
+  box-shadow: 0 0 30px rgba(139,0,0,0.7), 0 0 60px rgba(88,28,135,0.45), inset 0 0 20px rgba(0,0,0,0.9);
+  z-index: 6;
+  pointer-events: none;
+  display: none;
+}
+#boss-corpo::before,
+#boss-corpo::after {
+  content: '';
+  position: absolute;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fecaca, #dc2626);
+  box-shadow: 0 0 10px #ef4444, 0 0 20px rgba(239,68,68,0.9);
+  top: 20px;
+}
+#boss-corpo::before { left: 14px; }
+#boss-corpo::after  { right: 14px; }
+#boss-corpo.fase2 {
+  box-shadow: 0 0 45px rgba(200,0,0,0.85), 0 0 90px rgba(120,0,180,0.5), inset 0 0 20px rgba(0,0,0,0.9);
+}
+#boss-corpo.fase3 {
+  animation: boss-furia 0.35s ease-in-out infinite alternate;
+}
+@keyframes boss-furia {
+  from { box-shadow: 0 0 55px rgba(220,0,0,0.9), 0 0 110px rgba(140,0,200,0.6); }
+  to   { box-shadow: 0 0 90px rgba(255,60,60,1),  0 0 160px rgba(180,0,255,0.85); }
+}
+
+/* ── Canvas ─────────────────────────────────────────────────── */
+#traj-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── Alvos ─────────────────────────────────────────────────── */
+#alvo-container {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.alvo {
+  position: absolute;
+  background: rgba(8,4,20,0.93);
+  border: 2px solid rgba(100,140,220,0.5);
+  border-radius: 6px;
+  padding: 0.38rem 0.78rem;
+  font-family: var(--fonte-codigo);
+  font-size: 0.75rem;
+  color: #c8d8f8;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: 0 0 10px rgba(100,140,220,0.2);
+}
+.alvo .t { color: #7ec8e3; }
+.alvo .a { color: #f0c070; }
+.alvo .v { color: #98e898; }
+.alvo .x { color: #e0d0ff; }
+.alvo.acerto {
+  border-color: var(--cor-sucesso);
+  box-shadow: 0 0 28px var(--cor-sucesso);
+  background: rgba(10,50,10,0.96);
+}
+.alvo.erro {
+  border-color: var(--cor-erro-claro);
+  box-shadow: 0 0 28px var(--cor-erro-claro);
+  background: rgba(60,8,8,0.96);
+  animation: alvo-destruir 0.7s ease-out 0.1s forwards;
+}
+@keyframes alvo-destruir {
+  0%   { opacity: 1; transform: scale(1);    filter: brightness(2.5) saturate(3); }
+  25%  { opacity: 1; transform: scale(1.07); filter: brightness(1); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-22px); filter: brightness(0.2); }
+}
+.alvo.mutando {
+  animation: alvo-mutar 0.32s ease-in-out;
+}
+@keyframes alvo-mutar {
+  0%   { filter: brightness(3) hue-rotate(200deg); }
+  100% { filter: brightness(1); }
+}
+
+/* ── Bolts do boss ─────────────────────────────────────────── */
+#bolt-container {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.bolt {
+  position: absolute;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fca5a5, #dc2626, #7f1d1d);
+  box-shadow: 0 0 14px #ef4444, 0 0 28px rgba(220,38,38,0.7);
+  transform: translate(-50%, -50%);
+}
+
+/* ── Varinha ───────────────────────────────────────────────── */
+#varinha-wrap {
+  position: absolute;
+  left: 443px;
+  top: 392px;
+  width: 14px;
+  height: 58px;
+  transform-origin: 50% 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+#varinha-corpo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #f5e6c8 0%, #c4883a 35%, #7c4a1a 100%);
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: 0 0 8px rgba(180,130,50,0.3);
+}
+#varinha-ponta {
+  position: absolute;
+  top: -7px; left: 50%;
+  transform: translateX(-50%);
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #fff, #e9d5ff, #7c3aed);
+  box-shadow: 0 0 12px #a855f7, 0 0 24px rgba(168,85,247,0.55);
+}
+#varinha-wrap.carregando #varinha-ponta {
+  animation: ponta-pulsar 0.24s ease-in-out infinite alternate;
+}
+@keyframes ponta-pulsar {
+  from { box-shadow: 0 0 12px #a855f7, 0 0 24px rgba(168,85,247,0.5);  transform: translateX(-50%) scale(1);   }
+  to   { box-shadow: 0 0 30px #a855f7, 0 0 60px rgba(168,85,247,0.95); transform: translateX(-50%) scale(1.5); }
+}
+
+/* ── Mana bar ──────────────────────────────────────────────── */
+#mana-label {
+  position: absolute;
+  left: 383px; top: 456px;
+  width: 134px; text-align: center;
+  font-family: var(--fonte-titulo);
+  font-size: 0.63rem;
+  color: rgba(192,132,252,0.85);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 11;
+  display: none;
+}
+#mana-bar-wrap {
+  position: absolute;
+  left: 383px; top: 466px;
+  width: 134px; height: 9px;
+  background: rgba(20,5,30,0.8);
+  border: 1px solid rgba(168,85,247,0.4);
+  border-radius: 5px;
+  z-index: 11;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;
+}
+#mana-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 5px;
+  background: linear-gradient(to right, #6d28d9, #a855f7, #e9d5ff);
+}
+
+/* ── Orbe (projétil) ───────────────────────────────────────── */
+#orbe {
+  position: absolute;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #c084fc, #7c3aed);
+  box-shadow: 0 0 16px #a855f7, 0 0 32px rgba(139,92,246,0.65);
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  display: none;
+  pointer-events: none;
+}
+
+/* ── Fase banner ───────────────────────────────────────────── */
+#fase-banner {
+  position: absolute;
+  top: 38%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  color: #fbbf24;
+  text-shadow: 0 0 24px #f59e0b, 0 0 60px rgba(245,158,11,0.5);
+  z-index: 18;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  white-space: nowrap;
+}
+
+/* ── Flash ─────────────────────────────────────────────────── */
+#feedback-flash {
+  position: absolute;
+  top: 44%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.1s;
+  white-space: nowrap;
+  text-align: center;
+}
+#feedback-flash.visivel.sucesso { opacity:1; color:var(--cor-sucesso-claro); text-shadow:0 0 18px var(--cor-sucesso); }
+#feedback-flash.visivel.erro    { opacity:1; color:var(--cor-erro-claro);    text-shadow:0 0 18px var(--cor-erro-claro); }
+
+/* ── Overlays ──────────────────────────────────────────────── */
+.overlay-tela {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: rgba(4,0,14,0.94);
+  z-index: 20; gap: 0.9rem;
+  text-align: center; padding: 2rem;
+}
+.overlay-tela h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.55rem;
+  color: var(--cor-dourado-claro);
+  margin: 0;
+}
+.overlay-tela p {
+  font-size: 0.87rem;
+  color: var(--cor-texto-suave);
+  max-width: 520px;
+  line-height: 1.78;
+  margin: 0;
+}
+.cmd-exemplo {
+  font-family: var(--fonte-codigo);
+  font-size: 0.79rem;
+  background: rgba(10,4,22,0.9);
+  border: 1px solid rgba(168,85,247,0.3);
+  border-radius: 6px;
+  padding: 0.55rem 1.3rem;
+  color: #c4b5fd;
+  text-align: left;
+}
+.cmd-exemplo .hl { color: #fbbf24; }

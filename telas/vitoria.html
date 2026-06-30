@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitória! — A Jornada da Aceitação</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/temas.css" />
+  <link rel="stylesheet" href="../css/vitoria.css" />
+</head>
+<body>
+
+  <main class="tela-resultado">
+
+    <div class="icone-vitoria">🏆</div>
+
+    <h1 class="titulo-vitoria">Ato I Concluído!</h1>
+
+    <div class="separador"></div>
+
+    <p style="max-width:500px; text-align:center; color:var(--cor-texto-suave); line-height:1.7; font-size:0.975rem;">
+      Parabéns, aventureiro! Você provou ao Mestre Aldric que domina os fundamentos
+      dos <strong>testes de aceitação</strong>. O reino está mais seguro graças à sua jornada!
+    </p>
+
+    <!-- HP final -->
+    <div class="hp-final">
+      <span>❤️ HP final:</span>
+      <strong id="hp-final-valor">—</strong>
+      <span>/ 100</span>
+    </div>
+
+    <!-- Conquistas -->
+    <div class="conquistas-grid">
+      <div class="conquista-card">
+        <span class="conquista-icone">📚</span>
+        <p class="conquista-titulo">Estudioso</p>
+        <p class="conquista-desc">Dominou os conceitos de BDD e teste de aceitação</p>
+      </div>
+      <div class="conquista-card">
+        <span class="conquista-icone">📜</span>
+        <p class="conquista-titulo">Escriba Gherkin</p>
+        <p class="conquista-desc">Montou um cenário Given/When/Then corretamente</p>
+      </div>
+      <div class="conquista-card">
+        <span class="conquista-icone">🌐</span>
+        <p class="conquista-titulo">Mestre Selenium</p>
+        <p class="conquista-desc">Automatizou um login com o WebDriver</p>
+      </div>
+    </div>
+
+    <!-- Resumo do aprendizado -->
+    <div class="card fade-in" style="max-width:540px; text-align:left; animation-delay:0.9s;">
+      <h3 style="margin-bottom:0.75rem; font-size:1rem;">📖 O que você aprendeu</h3>
+      <ul style="padding-left:1.25rem; color:var(--cor-texto-suave); font-size:0.875rem; line-height:2.1;">
+        <li><strong>Testes de aceitação</strong> validam o sistema contra os critérios do usuário</li>
+        <li><strong>BDD</strong> alinha negócio e tecnologia com linguagem natural</li>
+        <li><strong>Gherkin</strong> estrutura cenários em Given → When → Then</li>
+        <li><strong>Selenium</strong> automatiza interações no navegador via <code>findElement</code>, <code>sendKeys</code> e <code>click</code></li>
+      </ul>
+    </div>
+
+    <div class="separador"></div>
+
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-primario" id="btn-inicio">
+        🏠 Menu Principal
+      </button>
+    </div>
+
+    <p style="font-size:0.75rem; color:var(--cor-pedra-mais-clara); margin-top:0.5rem;">
+      A Jornada da Aceitação — Ato I completo ✓
+    </p>
+
+  </main>
+
+  <script src="../js/audio.js"></script>
+  <script src="../js/estado.js"></script>
+  <script src="../js/transicao.js"></script>
+  <script src="../js/vitoria.js"></script>
+</body>
+</html>

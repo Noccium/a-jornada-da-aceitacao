@@ -1,0 +1,176 @@
+body {
+  min-height: 100vh;
+  background-color: var(--cor-fundo);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Espaço da cena — empurra a caixa de diálogo para baixo */
+.cena-espaco {
+  flex: 1;
+}
+
+/* ── Caixa de diálogo RPG ──────────────────────────────────── */
+.dialogo-rpg {
+  position: sticky;
+  bottom: 0;
+  padding: 0 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(5,3,1,0.97) 60%, transparent);
+  z-index: 20;
+}
+
+/* Indicadores de progresso + rótulo do nó */
+.dialogo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.dialogo-subtitulo {
+  font-size: 0.7rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.indicador-falas {
+  display: flex;
+  gap: 5px;
+}
+
+.fala-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-pedra-clara);
+  transition: background var(--transicao);
+}
+.fala-dot.atual { background: var(--cor-dourado); }
+.fala-dot.vista { background: rgba(200,160,64,0.4); }
+
+/* Moldura principal — altura fixa, não varia com o texto */
+.dialogo-box {
+  max-width: 900px;
+  margin: 0 auto;
+  height: 210px;
+  background: rgba(12, 8, 4, 0.93);
+  border: 2px solid var(--cor-dourado);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(200,160,64,0.15),
+    0 -6px 40px rgba(0,0,0,0.9),
+    inset 0 1px 0 rgba(200,160,64,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Enfeites de canto */
+.dialogo-box::before { content: '✦'; position: absolute; top:  7px; left:  10px; color: var(--cor-dourado); font-size: 0.65rem; opacity: 0.7; }
+.dialogo-box::after  { content: '✦'; position: absolute; top:  7px; right: 10px; color: var(--cor-dourado); font-size: 0.65rem; opacity: 0.7; }
+
+/* Retrato — ocupa toda a altura interna da caixa */
+.dialogo-retrato {
+  width: 140px;
+  align-self: stretch;
+  border: 2px solid var(--cor-dourado);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(200,160,64,0.25);
+  overflow: hidden;
+}
+
+.dialogo-retrato img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Área de conteúdo — coluna flexível de altura fixa */
+.dialogo-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+  height: 100%;
+}
+
+.dialogo-nome {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--cor-dourado);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(200,160,64,0.25);
+  padding-bottom: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* Texto — rola internamente sem mostrar scrollbar */
+.dialogo-texto {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--cor-texto);
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  transition: opacity 0.25s ease;
+}
+.dialogo-texto::-webkit-scrollbar { display: none; }
+.dialogo-texto.saindo { opacity: 0; }
+
+/* Navegação */
+.dialogo-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dialogo-nav .btn {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* Rodapé de referência bibliográfica */
+#fonte-fala {
+  max-width: 900px;
+  margin: 0.2rem auto 0;
+  font-size: 0.62rem;
+  color: rgba(200,160,64,0.45);
+  text-align: right;
+  padding: 0 0.5rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  min-height: 0.9rem;
+  transition: opacity 0.25s ease;
+}
+
+/* Título da cena — flutuante acima da caixa */
+.cena-titulo {
+  text-align: center;
+  padding: 0.75rem 1rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+}
+
+.cena-titulo h2 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--cor-dourado-claro);
+}

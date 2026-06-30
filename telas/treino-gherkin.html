@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treino Gherkin — A Jornada da Aceitação</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/temas.css" />
+  <link rel="stylesheet" href="../css/treino-gherkin.css" />
+</head>
+<body>
+
+  <!-- Header fora do viewport do jogo -->
+  <header class="game-header">
+    <span class="game-header-titulo">⚔️ Treino — Runas Gherkin</span>
+    <div class="hp-container">
+      <span class="hp-icon">❤️</span>
+      <div class="hp-info">
+        <span class="hp-label">Pontos de Vida</span>
+        <span class="hp-valores" id="hp-texto">100 / 100</span>
+        <div class="hp-barra-track">
+          <div class="hp-barra-fill" id="hp-barra" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área que centraliza o game-wrap no espaço restante -->
+  <div id="game-center">
+    <div id="game-wrap">
+      <div id="arena">
+        <div id="arena-overlay"></div>
+
+        <div id="pergunta-box">
+          <span id="pergunta-label">Capture a runa correta</span>
+          <span id="pergunta-texto"></span>
+        </div>
+
+        <div id="placar">⚡ 0 / 8</div>
+
+        <div id="player">
+          <div id="player-icon">🛡️</div>
+          <div id="player-bar"></div>
+        </div>
+
+        <div id="feedback-flash"></div>
+
+        <!-- Tela de início -->
+        <div class="overlay-tela" id="tela-inicio">
+          <h2>🌩️ Chuva de Runas</h2>
+          <p>
+            O Corruptor de Requisitos lançou uma tempestade de runas caóticas!
+            Mova o escudo e capture <strong style="color:var(--cor-dourado-claro)">apenas a runa que
+            responde à pergunta</strong> exibida no topo da tela.
+          </p>
+          <div class="glossario">
+            <div><span>Feature</span> → Funcionalidade</div>
+            <div><span>Scenario</span> → Caso de uso</div>
+            <div><span>Given</span> → Contexto inicial</div>
+            <div><span>When</span> → Ação do usuário</div>
+            <div><span>Then</span> → Resultado esperado</div>
+            <div><span>And</span> → Extensão do passo</div>
+            <div><span>But</span> → Exceção ao passo</div>
+            <div><span>Background</span> → Contexto comum</div>
+            <div><span>Examples</span> → Dados do outline</div>
+          </div>
+          <p style="font-size:0.8rem;">
+            <span class="tecla">←</span> <span class="tecla">→</span> &nbsp;ou&nbsp;
+            <span class="tecla">A</span> <span class="tecla">D</span> para mover
+            &nbsp;·&nbsp; Runa errada: <strong style="color:var(--cor-erro-claro)">−15 HP</strong>
+          </p>
+          <button class="btn btn-primario" id="btn-comecar">⚡ Iniciar Treinamento</button>
+        </div>
+
+        <!-- Tela de conclusão -->
+        <div class="overlay-tela" id="tela-final" style="display:none;">
+          <h2>🏆 Treinamento Concluído!</h2>
+          <p>Você capturou todas as runas e demonstrou domínio das palavras-chave Gherkin.<br>
+             Agora enfrente o verdadeiro desafio e ordene os cenários antes que o tempo acabe!</p>
+          <button class="btn btn-primario" id="btn-avancar">⚔️ Ir para a Batalha →</button>
+        </div>
+      </div><!-- #arena -->
+    </div><!-- #game-wrap -->
+  </div><!-- #game-center -->
+
+  <script src="../js/audio.js"></script>
+  <script src="../js/estado.js"></script>
+  <script src="../js/transicao.js"></script>
+  <script src="../js/treino-gherkin.js"></script>
+</body>
+</html>

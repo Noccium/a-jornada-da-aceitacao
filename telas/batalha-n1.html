@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha I — A Jornada da Aceitação</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/temas.css" />
+  <link rel="stylesheet" href="../css/batalha.css" />
+</head>
+<body class="batalha-no1">
+
+  <header class="game-header">
+    <span class="game-header-titulo">⚔️ Batalha — Nó I</span>
+    <div class="hp-container">
+      <span class="hp-icon">❤️</span>
+      <div class="hp-info">
+        <span class="hp-label">Pontos de Vida</span>
+        <span class="hp-valores" id="hp-texto">100 / 100</span>
+        <div class="hp-barra-track">
+          <div class="hp-barra-fill" id="hp-barra" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="batalha-layout">
+    <main class="batalha-content">
+
+      <div class="fade-in">
+        <div class="batalha-cabecalho">
+          <div>
+            <h2>📚 Quiz — Conceitos de Teste</h2>
+            <p class="batalha-subtitulo">Cada resposta errada custa 20 HP.</p>
+          </div>
+          <div class="progresso-batalha">
+            <span>Pergunta</span>
+            <span id="progresso-atual" style="color:var(--cor-dourado); font-weight:bold;">1</span>
+            <span>de</span>
+            <span id="progresso-total" style="color:var(--cor-dourado); font-weight:bold;">—</span>
+          </div>
+        </div>
+        <div class="batalha-dots" id="dots-progresso"></div>
+      </div>
+
+      <div class="card fade-in" id="card-quiz" style="animation-delay:0.2s;">
+        <p class="quiz-pergunta" id="pergunta-texto">Carregando...</p>
+        <div class="quiz-opcoes" id="opcoes-container"></div>
+        <div class="feedback-msg" id="feedback"></div>
+      </div>
+
+      <div class="batalha-avancar">
+        <button class="btn btn-primario" id="btn-avancar" style="display:none;">
+          Próxima pergunta →
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../js/audio.js"></script>
+  <script src="../js/estado.js"></script>
+  <script src="../js/transicao.js"></script>
+  <script src="../js/perguntas-n1.js"></script>
+  <script src="../js/batalha-quiz.js"></script>
+  <script src="../js/batalha-n1.js"></script>
+</body>
+</html>

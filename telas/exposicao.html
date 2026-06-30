@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narrativa — A Jornada da Aceitação</title>
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/temas.css" />
+  <link rel="stylesheet" href="../css/exposicao.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="game-header">
+    <span class="game-header-titulo">⚔️ A Jornada da Aceitação</span>
+    <div class="hp-container">
+      <span class="hp-icon">❤️</span>
+      <div class="hp-info">
+        <span class="hp-label">Pontos de Vida</span>
+        <span class="hp-valores" id="hp-texto">100 / 100</span>
+        <div class="hp-barra-track">
+          <div class="hp-barra-fill" id="hp-barra" style="width:100%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espaço vazio que mostra o background -->
+  <div class="cena-espaco"></div>
+
+  <!-- Caixa de diálogo RPG — fixada na base -->
+  <div class="dialogo-rpg">
+
+    <!-- Título da cena + indicadores -->
+    <div class="cena-titulo fade-in">
+      <h2 id="titulo-no">Carregando...</h2>
+    </div>
+
+    <div class="dialogo-topo">
+      <span class="dialogo-subtitulo" id="subtitulo-no">Nó I — Narrativa</span>
+      <div class="indicador-falas" id="indicador-falas"></div>
+    </div>
+
+    <div class="dialogo-box">
+
+      <!-- Retrato -->
+      <div class="dialogo-retrato" id="avatar-personagem">🧙</div>
+
+      <!-- Texto e controles -->
+      <div class="dialogo-conteudo">
+        <div class="dialogo-nome" id="nome-personagem">Mestre Aldric</div>
+        <div class="dialogo-texto" id="texto-fala">...</div>
+
+        <div class="dialogo-nav">
+          <button class="btn btn-secundario" id="btn-anterior" disabled>← Anterior</button>
+          <button class="btn btn-primario"   id="btn-proximo">Próximo →</button>
+        </div>
+      </div>
+
+    </div>
+    <div id="fonte-fala"></div>
+  </div>
+
+  <script src="../js/audio.js"></script>
+  <script src="../js/estado.js"></script>
+  <script src="../js/transicao.js"></script>
+  <script src="../js/exposicao.js"></script>
+</body>
+</html>

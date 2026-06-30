@@ -1,0 +1,80 @@
+/* ================================================================
+   batalha.css — Layout e estilos das telas de batalha
+   A Jornada da Aceitação
+   ================================================================ */
+
+/* ── Página — sem rolagem ───────────────────────────────────────── */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Background por batalha (via classe no <body>) ──────────────── */
+/*
+  O body::before de global.css já tem position:fixed + inset:0.
+  Sobrescrevemos apenas o background para cada nó.
+*/
+body.batalha-no1::before {
+  background:
+    linear-gradient(rgba(6, 4, 2, 0.62), rgba(6, 4, 2, 0.62)),
+    url('../images/batalha_acampamento.png') center / cover no-repeat;
+}
+
+/* Espaços reservados para os backgrounds dos nós 2 e 3 */
+/* body.batalha-no2::before { background: ...; } */
+/* body.batalha-no3::before { background: ...; } */
+
+/* ── Layout principal ───────────────────────────────────────────── */
+.batalha-layout {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 62px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.batalha-content {
+  flex: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Cabeçalho da batalha ───────────────────────────────────────── */
+.batalha-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.batalha-subtitulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  margin-top: 0.2rem;
+}
+
+.batalha-dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Botão avançar ──────────────────────────────────────────────── */
+.batalha-avancar {
+  text-align: right;
+}
+
+/* ── Cards sobre background ─────────────────────────────────────── */
+.card,
+.quiz-pergunta,
+.feedback-msg {
+  background: rgba(18, 12, 6, 0.88);
+  backdrop-filter: blur(2px);
+}

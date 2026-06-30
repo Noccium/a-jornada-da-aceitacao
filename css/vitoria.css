@@ -1,0 +1,64 @@
+@keyframes estrelas {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  70%  { transform: scale(1.2) rotate(5deg);  opacity: 1; }
+  100% { transform: scale(1) rotate(0);       opacity: 1; }
+}
+@keyframes brilho-titulo {
+  0%, 100% { filter: drop-shadow(0 0  6px rgba(201, 168, 76, 0.4)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(240, 208, 128, 0.9))
+                      drop-shadow(0 0 40px rgba(201, 168, 76, 0.5)); }
+}
+
+.icone-vitoria {
+  font-size: 5rem;
+  animation: estrelas 0.7s ease forwards;
+}
+
+.titulo-vitoria {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #f0d080, var(--cor-dourado));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: brilho-titulo 2.5s infinite;
+  letter-spacing: 0.05em;
+}
+
+.conquistas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  max-width: 540px;
+  width: 100%;
+}
+
+@media (max-width: 500px) {
+  .conquistas-grid { grid-template-columns: 1fr; }
+  .titulo-vitoria { font-size: 2.2rem; }
+}
+
+.conquista-card {
+  background: linear-gradient(145deg, var(--cor-pedra), var(--cor-roxo-medio));
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: var(--raio-borda);
+  padding: 0.875rem;
+  text-align: center;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.conquista-card:nth-child(1) { animation-delay: 0.3s; opacity: 0; }
+.conquista-card:nth-child(2) { animation-delay: 0.5s; opacity: 0; }
+.conquista-card:nth-child(3) { animation-delay: 0.7s; opacity: 0; }
+
+.conquista-icone { font-size: 1.8rem; display: block; margin-bottom: 0.4rem; }
+.conquista-titulo { font-size: 0.8rem; color: var(--cor-dourado); font-family: var(--fonte-titulo); }
+.conquista-desc   { font-size: 0.7rem; color: var(--cor-texto-suave); margin-top: 0.2rem; }
+
+.hp-final {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+.hp-final strong { color: var(--cor-sucesso-claro); font-size: 1.1rem; }

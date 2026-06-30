@@ -1,0 +1,285 @@
+/* ================================================================
+   global.css — Reset, variáveis e estilos base
+   A Jornada da Aceitação
+   ================================================================ */
+
+/* ── Variáveis — Paleta Slay the Spire ──────────────────────────── */
+:root {
+  /* Dourado / Bronze — texto principal, bordas, destaques */
+  --cor-dourado:        #c8a040;   /* ouro queimado — títulos, bordas ativas  */
+  --cor-dourado-claro:  #e8c870;   /* ouro brilhante — hover, ênfase          */
+  --cor-dourado-escuro: #7a5c20;   /* bronze escuro — bordas secundárias       */
+
+  /* Fundos escuros marrom-preto (madeira carbonizada / pergaminho antigo) */
+  --cor-fundo:          #0d0a08;   /* fundo principal — quase preto marrom     */
+  --cor-painel:         #1e1610;   /* painéis / cards                          */
+  --cor-painel-medio:   #2a1e12;   /* cards em hover, cabeçalhos               */
+  --cor-painel-claro:   #3a2c1e;   /* bordas internas, separadores             */
+
+  /* Pedra / cinza-quente — UI neutral */
+  --cor-pedra:          #3a2e24;   /* fundo de elementos neutros               */
+  --cor-pedra-clara:    #5a4a38;   /* bordas, linhas divisórias                */
+  --cor-pedra-mais-clara: #8a7260; /* textos desativados, placeholders         */
+
+  /* Texto */
+  --cor-texto:          #e8d4a0;   /* pergaminho claro — texto principal       */
+  --cor-texto-suave:    #a89070;   /* texto secundário / descrições            */
+
+  /* Aliases semânticos (usados no CSS antigo — apontam para os novos valores) */
+  --cor-roxo-escuro:    var(--cor-fundo);
+  --cor-roxo-medio:     var(--cor-painel);
+  --cor-roxo-claro:     var(--cor-painel-claro);
+
+  /* Estados */
+  --cor-erro:           #922b2b;   /* vermelho escuro — dano, alerta           */
+  --cor-erro-claro:     #d44040;   /* vermelho vivo — números de dano          */
+  --cor-sucesso:        #3a7a3a;   /* verde floresta — acerto, cura            */
+  --cor-sucesso-claro:  #5aaa5a;   /* verde claro — feedback positivo          */
+  --cor-aviso:          #c87820;   /* âmbar — aviso, energia                   */
+
+  /* HP */
+  --cor-hp-alto:   #5aaa5a;
+  --cor-hp-medio:  #c87820;
+  --cor-hp-baixo:  #d44040;
+
+  /* Tipografia */
+  --fonte-titulo:  'Georgia', 'Times New Roman', serif;
+  --fonte-texto:   'Palatino Linotype', 'Palatino', Georgia, serif;
+  --fonte-codigo:  'Courier New', 'Lucida Console', monospace;
+
+  /* Espaçamento */
+  --raio-borda:    6px;
+  --raio-borda-lg: 12px;
+  --sombra-card:   0 4px 24px rgba(0, 0, 0, 0.8);
+  --sombra-glow:   0 0 20px rgba(200, 160, 64, 0.45);
+
+  /* Transições */
+  --transicao:     0.2s ease;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Tipografia base ─────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-dourado);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+strong {
+  color: var(--cor-dourado-claro);
+  font-weight: bold;
+}
+
+em {
+  color: var(--cor-dourado);
+  font-style: italic;
+}
+
+code {
+  font-family: var(--fonte-codigo);
+  background: rgba(201, 168, 76, 0.15);
+  color: var(--cor-dourado-claro);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--cor-dourado);
+  text-decoration: none;
+  transition: color var(--transicao);
+}
+
+a:hover {
+  color: var(--cor-dourado-claro);
+  text-decoration: underline;
+}
+
+/* ── Layout utilitários ─────────────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-center { text-align: center; }
+
+/* ── Fundo com padrão decorativo (Slay the Spire: névoa quente) ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(120, 70, 20, 0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 85%, rgba(80, 40, 10, 0.30) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Cursores medievais ─────────────────────────────────────────── */
+/*
+  .cur é tentado primeiro — o tamanho já vem embutido no arquivo.
+  .png serve de fallback para navegadores que não suportam .cur (ex: Safari/Linux).
+  Hotspot da seta  ≈ (4, 2) | Hotspot da manopla ≈ (20, 5)
+*/
+:root {
+  --cur-default: url('../images/cursor.cur'),  url('../images/cursor.png')  4  2, auto;
+  --cur-pointer: url('../images/pointer.cur'), url('../images/pointer.png') 20  5, pointer;
+}
+
+html, body {
+  cursor: var(--cur-default);
+}
+
+a, button, label, select,
+.btn, [role="button"],
+input[type="submit"], input[type="button"], input[type="radio"], input[type="checkbox"],
+.hotspot.ativo, .hotspot.concluido,
+.mapa-no-overlay, .no-circulo.ativo {
+  cursor: var(--cur-pointer);
+}
+
+.btn:disabled, [disabled],
+.no-circulo.bloqueado, .hotspot.bloqueado {
+  cursor: not-allowed;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cor-painel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cor-pedra-clara);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-dourado-escuro);
+}
+
+/* ── Seleção de texto ────────────────────────────────────────────── */
+::selection {
+  background: var(--cor-painel-claro);
+  color: var(--cor-dourado-claro);
+}
+
+/* ── Animações globais ──────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(201, 168, 76, 0.3); }
+  50%       { box-shadow: 0 0 25px rgba(201, 168, 76, 0.7); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+}
+
+/* Glow para textos com gradiente (box-shadow não funciona em gradient-text) */
+@keyframes pulse-glow-texto {
+  0%, 100% { filter: drop-shadow(0 0  6px rgba(201, 168, 76, 0.35)); }
+  50%       { filter: drop-shadow(0 0 18px rgba(240, 208, 128, 0.85))
+                      drop-shadow(0 0 35px rgba(201, 168, 76, 0.45)); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* ── Transição de página — efeito íris ──────────────────────────── */
+@property --iris-r {
+  syntax: '<percentage>';
+  initial-value: 120%;
+  inherits: false;
+}
+
+.iris-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: radial-gradient(circle at center,
+    transparent var(--iris-r),
+    #000 calc(var(--iris-r) + 22%)
+  );
+}
+
+@keyframes iris-abrir {
+  from { --iris-r: -30%; }
+  to   { --iris-r: 120%; }
+}
+
+@keyframes iris-fechar {
+  from { --iris-r: 120%; }
+  to   { --iris-r: -30%; }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+/* ── Responsividade básica ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+  .container { padding: 0 1rem; }
+}

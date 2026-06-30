@@ -1,0 +1,140 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: url('../images/mapa.png') center / cover no-repeat;
+}
+
+/* SVG de hotspots cobre o viewport inteiro */
+.mapa-svg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 5;
+  pointer-events: none; /* deixa o header clicável */
+}
+
+.mapa-svg .hotspot {
+  pointer-events: all;
+}
+
+/* Hotspot base */
+.hotspot {
+  fill: transparent;
+  stroke: none;
+  transition: fill 0.25s ease, filter 0.25s ease;
+}
+
+@keyframes pulso-dourado {
+  0%, 100% {
+    fill: rgba(200, 160, 64, 0.15);
+    filter: drop-shadow(0 0 6px rgba(200, 160, 64, 0.7));
+  }
+  50% {
+    fill: rgba(232, 200, 112, 0.35);
+    filter: drop-shadow(0 0 18px rgba(232, 200, 112, 1));
+  }
+}
+
+.hotspot.ativo {
+  cursor: var(--cur-pointer);
+  animation: pulso-dourado 2.4s ease-in-out infinite;
+}
+
+.hotspot.ativo:hover {
+  animation: none;
+  fill: rgba(232, 200, 112, 0.45);
+  filter: drop-shadow(0 0 16px rgba(232, 200, 112, 1))
+          drop-shadow(0 0 34px rgba(200, 160, 64, 0.8));
+}
+
+.hotspot.concluido {
+  fill: rgba(58, 180, 58, 0.55);
+  filter: drop-shadow(0 0 8px rgba(58, 180, 58, 0.8));
+  cursor: var(--cur-default);
+}
+
+.hotspot.bloqueado {
+  fill: rgba(120, 120, 120, 0.45);
+  filter: drop-shadow(0 0 4px rgba(100, 100, 100, 0.5));
+  pointer-events: none;
+}
+
+/* Tooltip fixo no viewport */
+.mapa-tooltip {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  background: rgba(13,10,8,0.96);
+  border: 1px solid rgba(200,160,64,0.55);
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+  z-index: 20;
+  transform: translate(-50%, -110%);
+}
+
+.mapa-tooltip strong {
+  display: block;
+  color: var(--cor-dourado);
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+}
+
+.mapa-tooltip.bloqueado-tip strong { color: #a06060; }
+.mapa-tooltip.concluido-tip  strong { color: var(--cor-sucesso-claro); }
+
+/* HP flutuante sobre o mapa */
+.hp-flutuante {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(5, 3, 1, 0.82);
+  border: 1px solid rgba(200, 160, 64, 0.35);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Legenda no canto inferior */
+.legenda-mapa {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  background: rgba(5,3,1,0.7);
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  border: 1px solid rgba(200,160,64,0.2);
+}
+
+.legenda-item { display: flex; align-items: center; gap: 0.5rem; }
+
+.legenda-traço {
+  width: 28px; height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legenda-traço.ativo     { background: var(--cor-dourado); box-shadow: 0 0 6px var(--cor-dourado); }
+.legenda-traço.concluido { background: var(--cor-sucesso); }
+.legenda-traço.bloqueado { background: var(--cor-pedra-clara); opacity: 0.5; }
